@@ -13,6 +13,15 @@ This enables full API driven integration with external providers (such as LDAP o
 It removes the needs of updating the truststore and having to restart keycloak services.
 
 
+## Brute force protection for local users only
+
+Keycloak's brute force protection applies to every user of a realm. This extension replaces it with one that never locks the users of an LDAP or AD directory, for a wrong password or a wrong second factor. Local users keep Keycloak's behaviour and the settings of the realm (*Realm settings → Security defenses → Brute force detection*).
+
+- Nothing to configure: Keycloak selects this provider (`scality-brute-force-detector`) over its default one.
+- Wrong passwords of directory users are limited only by the lockout policy of their directory. Wrong second factors are not limited, since the directory does not see them.
+- The failed logins of directory users are still recorded in the realm's events, but they no longer trigger a lockout event.
+
+
 ## Long-lived tokens
 
 An admin can issue an access token for the service account of a client with a lifespan of up to a year, for tools that cannot renew a token:
