@@ -6,7 +6,7 @@
 
     <groupId>com.scality.keycloak</groupId>
     <artifactId>keycloak-extensions</artifactId>
-    <version>26.7.2-SNAPSHOT</version>
+    <version>26.8.4-SNAPSHOT</version>
 
     <name>Keycloak: Scality Extensions</name>
     <description>Scality owned extensions to support multiple hostname</description>
@@ -45,7 +45,7 @@
         <maven.compiler.release>17</maven.compiler.release>
 
         <!-- For compilation -->
-        <version.keycloak>26.7.2</version.keycloak>
+        <version.keycloak>26.8.4</version.keycloak>
 
         <!-- For compatibility tests -->
         <keycloak.version>${version.keycloak}</keycloak.version>
@@ -247,6 +247,7 @@
         <dependency>
             <groupId>org.apache.logging.log4j</groupId>
             <artifactId>log4j-core</artifactId>
+            <version>2.25.4</version>
             <scope>test</scope>
         </dependency>
         <dependency>

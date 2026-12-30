@@ -18,7 +18,7 @@ public class FullImageName {
     // Default Keycloak version for container tests
     // A breaking change is introduced in 25.0.0 where
     // DefaultHostnameProviderFactory is replaced by DefaultHostnameProvider
-    private static final String LATEST_VERSION = "26.7.2";
+    private static final String LATEST_VERSION = "26.8.4";
     private static final String NIGHTLY_VERSION = "nightly";
     private static final String KEYCLOAK_VERSION = System.getProperty("keycloak.version", LATEST_VERSION);
 
