@@ -13,6 +13,17 @@ This enables full API driven integration with external providers (such as LDAP o
 It removes the needs of updating the truststore and having to restart keycloak services.
 
 
+## Brute force protection for LDAP, AD, OIDC and SAML users
+
+Keycloak's brute force protection applies to every user of a realm. This extension replaces it with one that counts wrong passwords only for the users who have a password in Keycloak. The passwords of the other users are checked by their LDAP or AD directory, or by their OIDC or SAML identity provider. Wrong second factors asked by Keycloak (OTP and recovery codes) still count and can lock every user. Local users keep Keycloak's behaviour and the settings of the realm (*Realm settings → Security defenses → Brute force detection*).
+
+- Nothing to configure: Keycloak selects this provider (`scality-brute-force-detector`) over its default one.
+- The `allowConcurrentRequests` option of the default provider must be set on this one: `spi-brute-force-protector--scality-brute-force-detector--allow-concurrent-requests`.
+- Wrong passwords of users without a password in Keycloak are limited only by the lockout policy of their directory or identity provider. If a password was set in Keycloak for such a user (for LDAP and AD, with the edit mode `UNSYNCED`), Keycloak checks it, so it follows the settings of the realm.
+- Without this extension, anyone could lock an OIDC or SAML user by typing their username and wrong passwords on Keycloak's login page, and Keycloak would then refuse their login through the identity provider too.
+- The failed logins of these users are still recorded in the realm's events, but wrong passwords no longer trigger a lockout event.
+
+
 ## Long-lived tokens
 
 An admin can issue an access token for the service account of a client with a lifespan of up to a year, for tools that cannot renew a token:
